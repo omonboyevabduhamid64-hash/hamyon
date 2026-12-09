@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Hamyon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PIN qulf ekrani -->
+  <div id="lock" class="lock hidden">
+    <div class="lock-inner">
+      <div class="lock-logo" data-icon="wallet"></div>
+      <div class="lock-title" id="lockTitle">PIN-kodni kiriting</div>
+      <div class="pin-dots" id="pinDots"><span></span><span></span><span></span><span></span></div>
+      <div class="lock-msg" id="lockMsg"></div>
+      <div class="keypad" id="keypad"></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" data-icon="wallet"></div>
+      <div class="brand-text"><small id="greet">Salom!</small><b id="viewName">Hamyon</b></div>
+    </div>
+    <div class="top-right">
+      <div class="month-switch" id="monthSwitch">
+        <button class="icon-btn" id="prevMonth" aria-label="Oldingi oy" data-icon="left"></button>
+        <span id="monthLabel">—</span>
+        <button class="icon-btn" id="nextMonth" aria-label="Keyingi oy" data-icon="right"></button>
+      </div>
+      <button class="round-btn" id="settingsBtn" aria-label="Sozlamalar" data-icon="sliders"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="view-home" class="view active"></section>
+    <section id="view-history" class="view"></section>
+    <section id="view-bank" class="view"></section>
+    <section id="view-stats" class="view"></section>
+    <section id="view-settings" class="view"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home"><span data-icon="home"></span><span>Asosiy</span></button>
+    <button class="nav-btn" data-view="history"><span data-icon="list"></span><span>Tarix</span></button>
+    <button class="fab" id="fab" aria-label="Xarajat qo'shish" data-icon="plus"></button>
+    <button class="nav-btn" data-view="bank"><span data-icon="bank"></span><span>Bank</span></button>
+    <button class="nav-btn" data-view="stats"><span data-icon="chart"></span><span>Statistika</span></button>
+  </nav>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+
+  <!-- Muvaffaqiyat: yashil galichka -->
+  <div class="success" id="success">
+    <div class="success-card">
+      <svg class="check-svg" viewBox="0 0 56 56">
+        <circle class="c-bg" cx="28" cy="28" r="25" />
+        <circle class="c-ring" cx="28" cy="28" r="25" />
+        <path class="c-tick" d="M17 29 l7.5 7.5 L39.5 21" />
+      </svg>
+      <div class="sc-title" id="scTitle">To'landi!</div>
+      <div class="sc-amt" id="scAmt"></div>
+      <div class="sc-sub" id="scSub"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden />
+
+  <script src="vendor/capacitor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
