@@ -13,7 +13,7 @@ const Updater = plugin('CapacitorUpdater');
 
 /* ---------- Konstantalar ---------- */
 const KEY = 'hamyon_data_v1';
-const APP_VERSION = '1.1.0'; // release.ps1 avtomatik o'zgartiradi
+const APP_VERSION = '1.2.0'; // release.ps1 avtomatik o'zgartiradi
 const UPDATE_URL = 'https://github.com/omonboyevabduhamid64-hash/hamyon/releases/latest/download/latest.json';
 const MONTHS = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
 const MONTHS_SHORT = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyn', 'Iyl', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'];

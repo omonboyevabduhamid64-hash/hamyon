@@ -11,9 +11,10 @@
 param(
   [Parameter(Mandatory = $true)][string]$Version,
   [string]$Notes = "",
-  [switch]$Native
+  [switch]$Native,
+  [string]$Trailer = ""
 )
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'  # native buyruqlar $LASTEXITCODE bilan tekshiriladi
 Set-Location $PSScriptRoot
 
 $gh = 'C:\Users\HP\AndroidTools\gh\bin\gh.exe'
@@ -77,7 +78,8 @@ $latest = [ordered]@{
 # 4) GitHub ga yuborish
 git add -A
 $notesText = if ($Notes) { $Notes } else { "Hamyon v$Version" }
-git commit -q -m "Release v$Version" -m $notesText
+if ($Trailer) { git commit -q -m "Release v$Version" -m $notesText -m $Trailer }
+else { git commit -q -m "Release v$Version" -m $notesText }
 git push -q origin HEAD
 & $gh release create "v$Version" (Join-Path $dist $zipName) (Join-Path $dist 'latest.json') (Join-Path $dist 'Hamyon.apk') --title "Hamyon v$Version" --notes $notesText --latest
 if ($LASTEXITCODE -ne 0) { throw "Release yaratilmadi" }
